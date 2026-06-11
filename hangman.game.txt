@@ -1,0 +1,45 @@
+import random
+
+# list of 5 predifined words
+words=["python","apple","tiger","house"]
+
+# choose a random word
+word=random.choice(words)
+guessed_letters=[]
+wrong_guesses=0
+max_wrong=6
+
+print("wlecome to hangman!")
+
+while wrong_guesses < max_wrong:
+display_word = ""
+
+for letter in word:
+if letter in guessed_letters:
+display_word +=letter + " "
+else:
+display_word += "_ "
+print("\nword:",display_word)
+
+if "_" not in display_word:
+print("🎉 congratulations! you guessed the word:",word)
+break
+
+guess = input("enter a letter:").lower()
+
+if guess in guessed_letters:
+print("you already guessed that letter.")
+continue
+
+guessed_letters.append(guess)
+
+if guess in word:
+print("correct!")
+else:
+wrong_guesses +=1
+print("wrong_guess!")
+print("remaining chances:", max-wrong - wrong_guesses)
+
+if wrong_guesses == max_wrong:
+print("\n Game over!")
+print("The word was:", word)
